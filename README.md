@@ -8,6 +8,8 @@
 [![Image](https://img.shields.io/badge/ghcr.io-zyx--tw%2Frelay-111111?style=flat-square&logo=docker&logoColor=white)](https://github.com/zyx-tw/relay/pkgs/container/relay)
 [![License](https://img.shields.io/github/license/zyx-tw/relay?style=flat-square)](LICENSE)
 
+**English** | [繁體中文](README.zh-TW.md) | [简体中文](README.zh-CN.md)
+
 </div>
 
 ```text
@@ -46,15 +48,26 @@ curl -s localhost:3220/healthz
 
 ## Configuration
 
-| Variable | Meaning |
-| --- | --- |
-| `RELAY_TOKEN` | the agent's bearer token and the key of every channel secret |
-| `RELAY_PORT`, `RELAY_BIND` | where Compose publishes the service (default `127.0.0.1:3220`) |
+| Key | Sets | Default |
+|-----|------|---------|
+| `RELAY_TOKEN` | the agent's bearer token and the key of every channel secret | none, required |
+| `RELAY_PORT` | the port Compose publishes | `3220` |
+| `RELAY_BIND` | the address Compose publishes on | `127.0.0.1` (`0.0.0.0` in `.env.example`) |
+| `RELAY_VERSION` | the image tag Compose runs | `main` |
 
 ## For AI agents
 
-- The agent is satchel's calendar watch on kilo (`zyx1121/satchel`, `src/cal/push.ts`).
-- Deploys go through land to VM 117 on merge to main; `deploy/carrel-start.sh` runs there.
+Facts for coding agents and LLM tools. The rules for changing the code are in [AGENTS.md](AGENTS.md).
+
+- **Summary**: Node service that turns Graph and Google Calendar push notifications into channel names an agent long-polls.
+- **Type**: service
+- **Interfaces**: HTTP `POST /hook/graph`, `POST /hook/google`, `POST /api/next`, `GET /healthz`
+- **Install**: none: no dependencies, Node 24 or later
+- **Run**: `npm start`, or `docker compose up -d`
+- **Verify**: `npm test`, then `curl -s localhost:3220/healthz`
+- **Config**: `RELAY_TOKEN`, `RELAY_PORT`, `RELAY_BIND`, `RELAY_VERSION`
+- **Secrets**: `RELAY_TOKEN`, in `.env` on the host
+- **Limits**: keeps what rang in memory only. The agent is satchel's calendar watch on kilo (`zyx1121/satchel`, `src/cal/push.ts`), and deploys go through land to VM 117 on merge to main.
 
 ## Development
 
@@ -65,4 +78,4 @@ bash deploy/smoke.sh   # needs the image as ghcr.io/zyx-tw/relay:ci
 
 ## License
 
-MIT
+[MIT](LICENSE)
