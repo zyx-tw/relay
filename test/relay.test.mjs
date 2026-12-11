@@ -1,7 +1,7 @@
 // The doorbell: secrets checked, Graph's validation echoed, rings handed to the agent once.
 import { test } from "node:test"
 import assert from "node:assert/strict"
-import { createServer, channelSecret } from "../lib/relay.mjs"
+import { createServer, channelSecret, googleChannelName } from "../lib/relay.mjs"
 
 const token = "t0ken"
 async function up() {
@@ -54,4 +54,11 @@ test("agent: token required; a long poll wakes on a ring", async () => {
   assert.deepEqual(await (await waiting).json(), { rang: ["cal.nycu"] })
   assert.equal((await (await fetch(`${base}/healthz`)).json()).agent, "online")
   srv.close()
+})
+
+test("Google channel ids: base64url(name)/suffix and the older name~suffix", () => {
+  const id = `${Buffer.from("cal.nycu").toString("base64url")}/0a1b2c`
+  assert.match(id, /^[A-Za-z0-9\-_+/=]+$/)
+  assert.equal(googleChannelName(id), "cal.nycu")
+  assert.equal(googleChannelName("cal.nycu~5"), "cal.nycu")
 })
