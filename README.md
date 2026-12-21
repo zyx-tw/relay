@@ -67,7 +67,7 @@ Facts for coding agents and LLM tools. The rules for changing the code are in [A
 - **Verify**: `npm test`, then `curl -s localhost:3220/healthz`
 - **Config**: `RELAY_TOKEN`, `RELAY_PORT`, `RELAY_BIND`, `RELAY_VERSION`
 - **Secrets**: `RELAY_TOKEN`, in `.env` on the host
-- **Limits**: keeps what rang in memory only. The agent is satchel's calendar watch on kilo (`zyx1121/satchel`, `src/cal/push.ts`), and deploys go through land to VM 117 on merge to main.
+- **Limits**: keeps what rang in memory only. The agent is satchel's calendar watch on kilo (`zyx-tw/satchel`, `src/cal/push.ts`), and deploys go through land to VM 117 on merge to main.
 
 ## Development
 
